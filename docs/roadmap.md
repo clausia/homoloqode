@@ -96,6 +96,11 @@ Extend the current periodic toric-code model to planar surface codes with
 physical boundaries. A user should be able to see how boundary types and
 relative homology determine checks, logical strings, and distance.
 
+This version also includes a bounded educational belief-propagation (BP)
+example on the existing toric code, as specified below. Surface codes and
+relative homology remain the main goal; the broader scalable-decoding and
+noisy-syndrome work remains in `v0.3.0`.
+
 ### Mathematical work
 
 This version needs a consistent convention for:
@@ -144,6 +149,64 @@ labeling conventions, the chosen convention should be stated explicitly.
 The toric-code API and examples should continue to work unless a documented
 API improvement makes a change necessary.
 
+### Understanding syndrome decoding with belief propagation on a small toric code
+
+The goal is to understand syndrome decoding through a small, transparent BP
+implementation and an executable notebook. Use the existing square toric-code
+construction, independent X errors with a stated per-qubit probability, and
+perfect syndrome measurements. No surface-code generator is needed for this
+example, so it can be developed within `v0.2.0` before the planar construction
+is finished.
+
+The four required deliverables are:
+
+1. **An explained end-to-end notebook.** Construct a small toric code, show
+   fixed X-error supports and seeded samples, and compute
+   $s_Z=H_Ze_X$ over $\mathbb F_2$. Draw the Tanner graph of $H_Z$, identifying
+   qubit nodes, check nodes, and their incidence edges. Explain how the error
+   probability supplies the prior beliefs and how the syndrome constrains
+   the messages. Keep the physical lattice and the Tanner graph conceptually
+   distinct, with explicit qubit and check ordering.
+2. **A small, inspectable binary BP implementation.** Choose and document one
+   message-update rule and one update schedule. Explain initialization,
+   check-to-qubit and qubit-to-check messages, posterior beliefs, and hard
+   decisions. Set an explicit iteration limit, handle numerical edge cases,
+   and retain enough iteration history to inspect the messages. Return the
+   proposed X correction, the iteration count, and whether it satisfies
+   $H_Z\widehat e_X=s_Z$. The decoder receives only the check matrix,
+   syndrome, noise probabilities, and algorithm settings; it must not use
+   the actual error supplied by the experiment.
+3. **Correction and residual interpretation.** Check syndrome consistency
+   explicitly, then use the existing residual classifier on
+   $e_X+\widehat e_X$ with zero Z support. Explain stabilizer success,
+   logical failure, and a residual with nonzero syndrome. Discuss the role of
+   short cycles and degeneracy, and include a reproducible case in which BP
+   does not satisfy the syndrome within the iteration limit. Report that
+   outcome explicitly rather than silently replacing it with an exhaustive
+   correction. Satisfying the syndrome does not establish logical success or
+   minimum correction weight.
+4. **A small reproducible comparison with the exhaustive decoder.** Reuse
+   the existing decoder as a reference on the same tractable toric code,
+   fixed errors, and seeded samples. Report syndrome satisfaction, logical
+   outcomes, and iterations or runtime with the relevant settings recorded.
+   Do not require identical corrections or equal performance: different
+   corrections may be valid, and BP is not guaranteed to find a minimum-weight
+   correction. Include noiseless and simple single-error cases and tests of
+   the selected message rule and syndrome checks.
+
+The implementation may initially be a notebook-local helper or a small
+educational module. A general public decoder API or integration into the
+memory-experiment engine is not required. The notebook and any supporting
+tests must run in the normal project checks, with explicit limits on example
+size, iteration history, and runtime.
+
+This example does not include Z/Y-noise decoding, BP+OSD post-processing,
+external decoder adapters, large-code benchmarks, repeated syndrome rounds,
+measurement noise, or circuit-level noise. It makes no scalability or
+threshold claim. General decoder integration and scalable evaluation remain
+in `v0.3.0`; including this educational example in `v0.2.0` does not start
+those later work packages.
+
 ### Validation
 
 - A documented planar family encoding one logical qubit
@@ -163,12 +226,15 @@ API improvement makes a change necessary.
 A new user can construct a planar surface code, trace its checks and logicals
 back to relative homology, run the existing error-correction workflow, and
 reproduce the reference parameters and visualization from a clean install.
+The educational toric BP notebook and its four deliverables must also be
+reproducible, with syndrome consistency and logical success assessed
+separately and non-convergence demonstrated explicitly.
 
 ### Not included yet
 
 - Repeated noisy syndrome rounds
 - Circuit-level noise
-- Scalable decoding
+- Scalable decoding beyond the bounded educational toric BP example
 - Threshold estimates
 - Lattice surgery, code deformation, twists, or punctures
 - Fault-tolerant logical-gate claims
@@ -184,6 +250,12 @@ adapters for scalable decoding and stabilizer-circuit simulation while keeping
 the algebraic core independent of those tools.
 
 ### Planning boundary
+
+The educational toric BP example in `v0.2.0` provides a learning reference,
+not the scalable decoder integration required here. This milestone should
+reuse its conventions and lessons while evaluating suitable decoder methods;
+it does not require promoting that teaching implementation into a production
+decoder.
 
 This milestone contains two substantial work packages:
 
