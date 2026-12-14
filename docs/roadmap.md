@@ -101,6 +101,49 @@ example on the existing toric code, as specified below. Surface codes and
 relative homology remain the main goal; the broader scalable-decoding and
 noisy-syndrome work remains in `v0.3.0`.
 
+### v0.2.0 work packages
+
+The following issues cover the milestone. GitHub issues contain the detailed
+requirements and acceptance criteria. The numbers follow dependency order,
+and independent issues can proceed in parallel.
+
+| Issue | Objective | Work state | Primary | Blocking dependencies |
+|---|---|---|---|---|
+| [V02-01] | Relative homology and planar conventions | Open | Claudia | None |
+| [V02-02] | Construct relative chain complexes | Open | Claudia | None |
+| [V02-03] | Explain and implement binary BP in a toric notebook | Open | Amey | None |
+| [V02-04] | Build the planar cellulation and label boundaries | Open | Amey | V02-01 |
+| [V02-05] | Independent planar reference examples | Open | Amey | V02-01 |
+| [V02-06] | Public planar construction API | Open | Claudia | V02-02, V02-04 |
+| [V02-07] | Evaluate BP corrections and compare to exhaustive decoding | Open | Claudia | V02-03 |
+| [V02-08] | Validate the planar API against independent references | Open | Amey | V02-05, V02-06 |
+| [V02-09] | Visualize the planar patch and its overlays | Open | Claudia | V02-06 |
+| [V02-10] | Derive and exercise a planar code in a notebook | Open | Amey | V02-08, V02-09 |
+| [V02-11] | Write the short technical note | Open | Amey | V02-07, V02-10 |
+| [V02-12] | Integrate, document, validate, and release v0.2.0 | Open | Claudia | V02-01 through V02-11 |
+
+### Blocking relationships
+
+Dependencies accumulate along each incoming path. A junction requires both
+branches to be complete.
+
+```text
+V02-01 Conventions ──┬──> V02-04 Geometry ────┐
+                     │                        │
+                     │    V02-02 Quotient ────┴──> V02-06 API ──┬──> V02-09 Plot ───┐
+                     │                                          │                   │
+                     └──> V02-05 References ────────────────────┴──> V02-08 Tests ──┴──> V02-10 Notebook ──┐
+                                                                                                           │
+V02-03 BP notebook ──> V02-07 BP evaluation ───────────────────────────────────────────────────────────────┴──> V02-11 Note ──> V02-12 Release
+```
+
+- V02-01, V02-02 and V02-03 can start independently.
+- Amey can work on V02-03 while Claudia writes V02-01. Once V02-01 is
+  complete, Amey can complete V02-04 and V02-05 using the existing package.
+- V02-06 combines the relative quotient from V02-02 with the geometry from
+  V02-04. V02-08 and V02-09 can then proceed in parallel.
+- V02-12 completes the milestone after all preceding work packages.
+
 ### Mathematical work
 
 This version needs a consistent convention for:
@@ -654,3 +697,16 @@ When planning a version:
 5. Split a version when evidence shows that a question needs its own release,
    agreeing on any changes to scope, numbering, and publication order
 6. Keep implementation details in issues rather than duplicating them here
+
+[V02-01]: https://github.com/clausia/homoloqode/issues/23
+[V02-02]: https://github.com/clausia/homoloqode/issues/24
+[V02-03]: https://github.com/clausia/homoloqode/issues/25
+[V02-04]: https://github.com/clausia/homoloqode/issues/26
+[V02-05]: https://github.com/clausia/homoloqode/issues/27
+[V02-06]: https://github.com/clausia/homoloqode/issues/28
+[V02-07]: https://github.com/clausia/homoloqode/issues/29
+[V02-08]: https://github.com/clausia/homoloqode/issues/30
+[V02-09]: https://github.com/clausia/homoloqode/issues/31
+[V02-10]: https://github.com/clausia/homoloqode/issues/32
+[V02-11]: https://github.com/clausia/homoloqode/issues/33
+[V02-12]: https://github.com/clausia/homoloqode/issues/34
