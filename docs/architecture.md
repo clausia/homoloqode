@@ -100,6 +100,11 @@ Boundary matrices are derived by accumulating incidences modulo two. They are
 not constructed from sets: repeated incidences must cancel, particularly in
 small periodic cellulations.
 
+The v0.2.0 planar family uses a relative complex with the top and bottom
+rough sides selected as a subcomplex. Its geometry, retained bases, check
+ordering, and logical-distance derivation are specified in
+[Planar surface-code conventions](planar_conventions.md).
+
 ## Package layout
 
 ```text
