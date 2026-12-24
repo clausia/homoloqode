@@ -172,6 +172,8 @@ This version needs a consistent convention for:
 These conventions should be written down before they are encoded in a
 surface-code generator. If the literature uses competing boundary names or
 labeling conventions, the chosen convention should be stated explicitly.
+The coordinate realization and its mathematical derivations are documented
+in [Planar surface-code conventions](planar_conventions.md).
 
 ### Expected software
 
